@@ -1,0 +1,9 @@
+{
+  "modelo_elegido": "XGBoost",
+  "varianza_pca5": 0.5888688191771507,
+  "mayor_importancia_clase1": "dias_envio_promedio",
+  "mayor_fnr_canales_solicitados": "Paid_Search",
+  "mayor_volumen_fn": "Social_Ads",
+  "n_permutacion": 12000,
+  "sin_reentrenamiento": true
+}

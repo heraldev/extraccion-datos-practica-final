@@ -1,0 +1,41 @@
+{
+  "filas_totales": 800000,
+  "muestra": 150000,
+  "semilla": 42,
+  "clases": [
+    {
+      "clase": 0,
+      "n": 385606,
+      "porcentaje": 48.20075
+    },
+    {
+      "clase": 1,
+      "n": 263492,
+      "porcentaje": 32.9365
+    },
+    {
+      "clase": 2,
+      "n": 150902,
+      "porcentaje": 18.86275
+    }
+  ],
+  "figuras": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "notas": [
+    "Muestra aleatoria sin reemplazo; conteos, perfiles medios y canales sobre toda la base.",
+    "Promedios y tasas excluyen nulos; ausencia de actividad no equivale a tasa cero.",
+    "Sin fechas no se demuestra transición de clase 1 a 2. Falsos negativos por canal requieren predicciones de prueba.",
+    "PCA y preprocesamiento ajustados únicamente en entrenamiento se reservan para fase 3.",
+    "EDA de toda la base: evaluación posterior no completamente ciega a decisiones exploratorias."
+  ]
+}

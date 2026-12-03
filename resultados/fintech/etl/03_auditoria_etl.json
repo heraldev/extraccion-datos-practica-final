@@ -1,0 +1,135 @@
+{
+  "origen": "/Users/aldahgdz/Developer/Python/ExtraccionDeDatos/PracticaFinal/data/fintech_fraud.db",
+  "politica": "Primer rowid por ID; transacciones con etiquetas duplicadas contradictorias excluidas; centinela numérico 999999.9 convertido a nulo; sin imputación estadística ni ruido adicional.",
+  "tablas": {
+    "clientes": {
+      "filas_originales": 502500,
+      "ids_unicos": 500000,
+      "nulos_originales": {
+        "client_id": 0,
+        "edad": 0,
+        "ingreso_anual": 29611,
+        "score_buro": 29908,
+        "antiguedad_meses": 0,
+        "segmento": 30104
+      },
+      "filas_limpias": 500000,
+      "valores_invalidos": {
+        "edad": 0,
+        "ingreso_anual": 7622,
+        "score_buro": 7475,
+        "antiguedad_meses": 0
+      },
+      "textos_normalizados": {
+        "segmento": 470034
+      },
+      "nulos_limpios": {
+        "client_id": 0,
+        "edad": 0,
+        "ingreso_anual": 37077,
+        "score_buro": 37264,
+        "antiguedad_meses": 0,
+        "segmento": 29966
+      }
+    },
+    "comercios": {
+      "filas_originales": 50250,
+      "ids_unicos": 50000,
+      "nulos_originales": {
+        "merchant_id": 0,
+        "categoria_mcc": 3027,
+        "pais": 2979,
+        "riesgo_historico": 2915
+      },
+      "filas_limpias": 50000,
+      "valores_invalidos": {
+        "riesgo_historico": 766
+      },
+      "textos_normalizados": {
+        "categoria_mcc": 46997,
+        "pais": 2268
+      },
+      "nulos_limpios": {
+        "merchant_id": 0,
+        "categoria_mcc": 3003,
+        "pais": 2964,
+        "riesgo_historico": 3670
+      }
+    },
+    "transacciones": {
+      "filas_originales": 4284000,
+      "ids_unicos": 4200000,
+      "nulos_originales": {
+        "tx_id": 0,
+        "client_id": 0,
+        "merchant_id": 0,
+        "timestamp": 0,
+        "monto": 253865,
+        "moneda": 256676,
+        "dispositivo": 256490,
+        "intentos_pin": 0,
+        "is_fraud": 0
+      },
+      "filas_limpias": 4200000,
+      "valores_invalidos": {
+        "monto": 62437,
+        "intentos_pin": 0,
+        "timestamp": 0
+      },
+      "textos_normalizados": {
+        "moneda": 196901,
+        "dispositivo": 3948479
+      },
+      "nulos_limpios": {
+        "tx_id": 0,
+        "client_id": 0,
+        "merchant_id": 0,
+        "timestamp": 0,
+        "monto": 311296,
+        "moneda": 251702,
+        "dispositivo": 251521,
+        "intentos_pin": 0,
+        "is_fraud": 0
+      }
+    }
+  },
+  "filas_integradas": 4200000,
+  "etiquetas_contradictorias": 0,
+  "etiquetas_invalidas": 0,
+  "transacciones_sin_cliente": 0,
+  "transacciones_sin_comercio": 0,
+  "clases_originales": {
+    "0": 4021691,
+    "1": 262309
+  },
+  "clases_limpias": {
+    "0": 3942890,
+    "1": 257110
+  },
+  "nulos_integrados": {
+    "tx_id": 0,
+    "client_id": 0,
+    "merchant_id": 0,
+    "timestamp": 0,
+    "monto": 311296,
+    "moneda": 251702,
+    "dispositivo": 251521,
+    "intentos_pin": 0,
+    "is_fraud": 0,
+    "hora": 0,
+    "dia_semana": 0,
+    "es_madrugada": 0,
+    "es_fin_semana": 0,
+    "monto_log": 311296,
+    "edad": 0,
+    "ingreso_anual": 311939,
+    "score_buro": 313251,
+    "antiguedad_meses": 0,
+    "segmento": 252708,
+    "categoria_mcc": 251782,
+    "pais": 249286,
+    "riesgo_historico": 308280,
+    "cliente_sin_match": 0,
+    "comercio_sin_match": 0
+  }
+}

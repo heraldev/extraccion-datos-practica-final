@@ -1,0 +1,154 @@
+{
+  "base_total": 4200000,
+  "sample_requested": 500000,
+  "invalid_dates_excluded": 0,
+  "seed": 42,
+  "split": "temporal por día, aproximadamente 70/15/15",
+  "splits": {
+    "train": {
+      "n": 349629,
+      "fraudes": 21279,
+      "inicio": "2025-01-01 00:03:00",
+      "fin": "2025-09-12 23:59:00"
+    },
+    "val": {
+      "n": 75069,
+      "fraudes": 4549,
+      "inicio": "2025-09-13 00:01:00",
+      "fin": "2025-11-06 23:59:00"
+    },
+    "test": {
+      "n": 75302,
+      "fraudes": 4648,
+      "inicio": "2025-11-07 00:01:00",
+      "fin": "2025-12-31 23:59:00"
+    }
+  },
+  "features": [
+    "edad",
+    "ingreso_anual",
+    "score_buro",
+    "antiguedad_meses",
+    "monto_log",
+    "intentos_pin",
+    "riesgo_historico",
+    "moneda",
+    "dispositivo",
+    "segmento",
+    "categoria_mcc",
+    "pais",
+    "hora",
+    "dia_semana"
+  ],
+  "encoded_features": [
+    "num__edad",
+    "num__ingreso_anual",
+    "num__score_buro",
+    "num__antiguedad_meses",
+    "num__monto_log",
+    "num__intentos_pin",
+    "num__riesgo_historico",
+    "num__missingindicator_ingreso_anual",
+    "num__missingindicator_score_buro",
+    "num__missingindicator_monto_log",
+    "num__missingindicator_riesgo_historico",
+    "cat__moneda_EUR",
+    "cat__moneda_MXN",
+    "cat__moneda_USD",
+    "cat__moneda___faltante__",
+    "cat__dispositivo___faltante__",
+    "cat__dispositivo_android",
+    "cat__dispositivo_ios",
+    "cat__dispositivo_pos_fisico",
+    "cat__dispositivo_web",
+    "cat__segmento___faltante__",
+    "cat__segmento_banca_privada",
+    "cat__segmento_masivo",
+    "cat__segmento_preferente",
+    "cat__categoria_mcc___faltante__",
+    "cat__categoria_mcc_cripto",
+    "cat__categoria_mcc_electronica",
+    "cat__categoria_mcc_gaming",
+    "cat__categoria_mcc_restaurantes",
+    "cat__categoria_mcc_supermercado",
+    "cat__categoria_mcc_viajes",
+    "cat__pais_BR",
+    "cat__pais_CO",
+    "cat__pais_ES",
+    "cat__pais_MX",
+    "cat__pais_NG",
+    "cat__pais_US",
+    "cat__pais___faltante__",
+    "cat__hora_0",
+    "cat__hora_1",
+    "cat__hora_10",
+    "cat__hora_11",
+    "cat__hora_12",
+    "cat__hora_13",
+    "cat__hora_14",
+    "cat__hora_15",
+    "cat__hora_16",
+    "cat__hora_17",
+    "cat__hora_18",
+    "cat__hora_19",
+    "cat__hora_2",
+    "cat__hora_20",
+    "cat__hora_21",
+    "cat__hora_22",
+    "cat__hora_23",
+    "cat__hora_3",
+    "cat__hora_4",
+    "cat__hora_5",
+    "cat__hora_6",
+    "cat__hora_7",
+    "cat__hora_8",
+    "cat__hora_9",
+    "cat__dia_semana_0",
+    "cat__dia_semana_1",
+    "cat__dia_semana_2",
+    "cat__dia_semana_3",
+    "cat__dia_semana_4",
+    "cat__dia_semana_5",
+    "cat__dia_semana_6"
+  ],
+  "lr_iterations": [
+    18
+  ],
+  "xgb_best_trees": 149,
+  "red_base": {
+    "epochs": 50,
+    "best_epoch": 8,
+    "divergence_epoch": 11
+  },
+  "red_ruido": {
+    "epochs": 50,
+    "best_epoch": 5,
+    "divergence_epoch": 9,
+    "flipped": 5244
+  },
+  "thresholds": {
+    "Regresion_Logistica": {
+      "threshold": 0.24766570329666138,
+      "feasible_on_validation": false
+    },
+    "XGBoost": {
+      "threshold": 0.2596798241138458,
+      "feasible_on_validation": false
+    },
+    "Red_Neuronal": {
+      "threshold": 0.25117573142051697,
+      "feasible_on_validation": false
+    },
+    "Red_Neuronal_Ruido": {
+      "threshold": 0.262911856174469,
+      "feasible_on_validation": false
+    }
+  },
+  "p90_monto": {
+    "EUR": 2778.882,
+    "MXN": 2775.4490000000005,
+    "USD": 2808.8450000000003
+  },
+  "p90_riesgo": 0.2235,
+  "caveat": "Etiquetas observadas posiblemente ruidosas en los tres conjuntos. Experimento adicional solo en train. Divergencia no identifica por sí sola sobreajuste a etiquetas originales invertidas. EDA previo utilizó toda la base."
+}

@@ -1,0 +1,81 @@
+========== RESULTADO FINAL: FINTECH ==========
+A1. OPTIMIZACIÓN DEL UMBRAL OPERATIVO
+Umbrales seleccionados exclusivamente en validación; evaluación posterior en prueba.
+Métricas relativas a etiquetas observadas, no al fraude verdadero anterior al ruido. FPR por transacción (no por cliente único).
+
+Regresión Logística: umbral operativo=0.247666; factible en validación=False.
+  Validación: Recall=15.564%, FPR=1.496%. Prueba: Recall=15.598%, FPR=1.605%.
+  Para alcanzar >=80% Recall en validación: umbral=0.037098, Recall=80.018%, FPR mínimo=53.338%.
+  Ese mismo umbral en prueba: Recall=79.776%, FPR=53.046%.
+  Umbrales fijos (validación / prueba):
+    0.50: Recall 3.451% / 3.679%; FPR 0.128% / 0.134%.
+    0.65: Recall 1.055% / 1.054%; FPR 0.021% / 0.020%.
+    0.82: Recall 0.066% / 0.022%; FPR 0.000% / 0.000%.
+
+XGBoost: umbral operativo=0.259680; factible en validación=False.
+  Validación: Recall=15.366%, FPR=1.490%. Prueba: Recall=15.361%, FPR=1.591%.
+  Para alcanzar >=80% Recall en validación: umbral=0.036839, Recall=80.018%, FPR mínimo=52.632%.
+  Ese mismo umbral en prueba: Recall=79.195%, FPR=52.395%.
+  Umbrales fijos (validación / prueba):
+    0.50: Recall 3.891% / 4.260%; FPR 0.174% / 0.176%.
+    0.65: Recall 1.297% / 1.528%; FPR 0.040% / 0.035%.
+    0.82: Recall 0.088% / 0.151%; FPR 0.001% / 0.000%.
+
+Red Neuronal: umbral operativo=0.251176; factible en validación=False.
+  Validación: Recall=15.652%, FPR=1.495%. Prueba: Recall=15.469%, FPR=1.564%.
+  Para alcanzar >=80% Recall en validación: umbral=0.034200, Recall=80.018%, FPR mínimo=53.046%.
+  Ese mismo umbral en prueba: Recall=79.884%, FPR=52.732%.
+  Umbrales fijos (validación / prueba):
+    0.50: Recall 4.177% / 4.647%; FPR 0.173% / 0.183%.
+    0.65: Recall 1.517% / 1.721%; FPR 0.040% / 0.044%.
+    0.82: Recall 0.110% / 0.151%; FPR 0.001% / 0.000%.
+
+Modelos que satisfacen ambas restricciones en validación: ninguno.
+
+A2. NO LINEALIDAD DEL RIESGO
+PR-AUC trapezoidal en prueba (Average Precision se conserva por separado):
+  Regresión Logística: 0.220568; delta frente a LR=+0.000000; mejora relativa=+0.00%.
+  XGBoost: 0.218983; delta frente a LR=-0.001585; mejora relativa=-0.72%.
+  Red Neuronal: 0.223214; delta frente a LR=+0.002646; mejora relativa=+1.20%.
+Referencia aleatoria (prevalencia de prueba): 0.061725.
+Mayor PR-AUC entre los tres: Red Neuronal. Diferencias descriptivas: no se realizó prueba de significancia.
+TreeSHAP: 2,000 transacciones de prueba, 149 árboles; interacciones por pares: 500 transacciones.
+Máxima diferencia de probabilidad al reconstruir el modelo: 0.00e+00.
+Variables con mayor contribución absoluta media en XGBoost:
+  hora: 0.324512 log-odds.
+  monto_log: 0.308250 log-odds.
+  intentos_pin: 0.304623 log-odds.
+  score_buro: 0.180874 log-odds.
+  riesgo_historico: 0.124036 log-odds.
+Interacciones por pares de mayor magnitud:
+  score_buro × hora: 0.032481 log-odds.
+  monto_log × hora: 0.025138 log-odds.
+  monto_log × riesgo_historico: 0.022425 log-odds.
+  score_buro × monto_log: 0.021567 log-odds.
+  riesgo_historico × hora: 0.017184 log-odds.
+Pares específicos de la pregunta A2:
+  monto_log × hora: 0.025138 log-odds.
+  monto_log × riesgo_historico: 0.022425 log-odds.
+  hora × riesgo_historico: 0.017184 log-odds.
+  monto_log × categoria_mcc: 0.001966 log-odds.
+  hora × categoria_mcc: 0.003376 log-odds.
+  categoria_mcc × riesgo_historico: 0.001972 log-odds.
+Grupos de riesgo definidos con P90 de entrenamiento. Se excluyen 14,532 registros de prueba con algún factor faltante (solo de este análisis).
+MCC categórica y riesgo histórico individual son variables distintas. Madrugada conserva la definición original 00:00–05:59.
+Grupos extremos (observado y probabilidades medias):
+  M0 H0 R0: n=36,877, fraudes=1,466, tasa=3.975%; LR=4.011%, XGB=4.031%, Red=3.725%.
+  M1 H1 R1: n=172, fraudes=45, tasa=26.163%; LR=24.136%, XGB=28.423%, Red=29.317%.
+TreeSHAP explica contribuciones e interacciones del XGBoost, no causalidad ni una atribución exacta de la brecha de PR-AUC entre modelos. No se calcula SHAP de la red neuronal ni una interacción de tercer orden.
+
+A3. RESISTENCIA AL RUIDO DE ETIQUETA
+Inversiones adicionales: 5,244/349,629 (1.4999%). Solo entrenamiento.
+  0 -> 1: 4,928.
+  1 -> 0: 316.
+  Red Neuronal: 50 épocas; mejor época=8; inicio de divergencia=11; confirmación=15; val_loss mejor=0.203703, final=0.207435; PR-AUC prueba=0.223214.
+  Red + ruido: 50 épocas; mejor época=5; inicio de divergencia=9; confirmación=13; val_loss mejor=0.205109, final=0.208490; PR-AUC prueba=0.221624.
+Delta PR-AUC por ruido adicional: -0.001591.
+Criterio: cinco épocas consecutivas con val_loss superior y train_loss inferior al punto de mínima pérdida de validación previo (tolerancia 0.0001). Se informa el inicio de esa ventana y cuándo puede confirmarse.
+No se conocen las etiquetas originalmente invertidas ni se dispone de verdad limpia. La divergencia indica sobreajuste observado, no demuestra memorizar esas etiquetas concretas. Un solo experimento con una semilla no establece robustez general.
+Limitaciones: caracterización previa sobre toda la base; no se ha validado el origen temporal de riesgo_historico; las contribuciones corresponden al modelo entrenado, no a causas del fraude. Las probabilidades no se recalibraron.
+
+No se reentrenó ningún modelo. No se modificó la base SQLite.

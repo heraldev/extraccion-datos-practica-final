@@ -1,0 +1,68 @@
+========== RESULTADO FINAL: SMART GRID ==========
+Objetivo: clase relativa de consumo medio observado en t+1, no sobrecarga física.
+C1. ANTICIPACIÓN DE CARGA CRÍTICA RELATIVA
+Umbral alternativo elegido en validación: 0.16981066763401031
+Red neuronal | media_gt30: n=13,271, críticas=4,336, TP=1,798, FP=3,081, FN=2,538, TN=5,854; Precision=36.8518%, Recall=41.4668%, FPR=34.4824%
+Red neuronal | max_gt30: n=38,106, críticas=9,657, TP=2,836, FP=4,706, FN=6,821, TN=23,743; Precision=37.6028%, Recall=29.3673%, FPR=16.5419%
+Red neuronal | media_gt120F: n=0, críticas=0, TP=0, FP=0, FN=0, TN=0; Precision=nan%, Recall=nan%, FPR=nan%
+Red neuronal | max_gt120F: n=10, críticas=3, TP=3, FP=7, FN=0, TN=0; Precision=30.0000%, Recall=100.0000%, FPR=100.0000%
+Red + umbral | media_gt30: n=13,271, críticas=4,336, TP=4,260, FP=8,518, FN=76, TN=417; Precision=33.3386%, Recall=98.2472%, FPR=95.3330%
+Red + umbral | max_gt30: n=38,106, críticas=9,657, TP=8,303, FP=18,118, FN=1,354, TN=10,331; Precision=31.4258%, Recall=85.9791%, FPR=63.6859%
+Red + umbral | media_gt120F: n=0, críticas=0, TP=0, FP=0, FN=0, TN=0; Precision=nan%, Recall=nan%, FPR=nan%
+Red + umbral | max_gt120F: n=10, críticas=3, TP=3, FP=7, FN=0, TN=0; Precision=30.0000%, Recall=100.0000%, FPR=100.0000%
+NaN significa métrica no definida (denominador cero). Temperatura futura usada solo para evaluación retrospectiva. Extremos con pocos casos: no generalizar.
+
+C2. DOMINANCIA FÍSICA EN PCA
+ componente  varianza_explicada  varianza_acumulada
+          1            0.250695            0.250695
+          2            0.250339            0.501034
+          3            0.249848            0.750882
+          4            0.249118            1.000000
+                      PC1       PC2       PC3       PC4
+variable                                               
+voltaje_v        0.709527 -0.182443 -0.260670  0.628762
+corriente_a      0.444127 -0.132485  0.868176 -0.177404
+factor_potencia  0.534327  0.546991 -0.305407 -0.567473
+temperatura_c   -0.128845  0.807045  0.290589  0.497633
+componente  n_nominal  n_elevada  media_nominal  media_elevada   d_cohen  auc_direccion_original  auc_orientada
+       PC1     195893      39319       0.007166      -0.010464 -0.017661                0.495291       0.504709
+       PC2     195893      39319      -0.040803       0.067060  0.110051                0.532256       0.532256
+       PC3     195893      39319      -0.012551       0.027311  0.039992                0.511714       0.511714
+       PC4     195893      39319      -0.025525       0.043482  0.069421                0.520303       0.520303
+Mayor separación descriptiva por |d|: PC2, d=0.110051, AUC orientada=0.532256; cargas: voltaje_v=-0.182443, corriente_a=-0.132485, factor_potencia=+0.546991, temperatura_c=+0.807045
+AUC orientada = max(AUC,1-AUC), descriptiva; no se selecciona un clasificador con prueba. PCA no usa etiquetas; signos arbitrarios y autovalores cercanos implican ejes potencialmente inestables. No demuestra causalidad ni separación suficiente.
+
+C3. VULNERABILIDAD POR INFRAESTRUCTURA
+split              modelo  infraestructura_antigua  subestaciones      n  criticas   tp    fp    fn     tn  precision   recall      fnr  tasa_critica    error      fpr
+ test Regresion_Logistica                        0            139 181804     18145  427   867 17718 162792   0.329985 0.023533 0.976467      0.099805 0.252822 0.005298
+ test Regresion_Logistica                        1             61  79184      7631  171   313  7460  71240   0.353306 0.022409 0.977591      0.096370 0.242915 0.004374
+ test             XGBoost                        0            139 181804     18145 1959  3297 16186 160362   0.372717 0.107964 0.892036      0.099805 0.251282 0.020146
+ test             XGBoost                        1             61  79184      7631  835  1293  6796  70260   0.392387 0.109422 0.890578      0.096370 0.240970 0.018071
+ test        Red_Neuronal                        0            139 181804     18145 2145  3661 16000 159998   0.369445 0.118214 0.881786      0.099805 0.251364 0.022370
+ test        Red_Neuronal                        1             61  79184      7631  810  1288  6821  70265   0.386082 0.106146 0.893854      0.096370 0.241324 0.018001
+ test     Siempre_nominal                        0            139 181804     18145    0     0 18145 163659        NaN 0.000000 1.000000      0.099805 0.252299 0.000000
+ test     Siempre_nominal                        1             61  79184      7631    0     0  7631  71553        NaN 0.000000 1.000000      0.096370 0.242802 0.000000
+ test        Persistencia                        0            139 181804     18145 3424 14740 14721 148919   0.188505 0.188702 0.811298      0.099805 0.361719 0.090065
+ test        Persistencia                        1             61  79184      7631 1413  6217  6218  65336   0.185190 0.185166 0.814834      0.096370 0.351662 0.086887
+ test Red_Neuronal_umbral                        0            139 181804     18145 9399 25271  8746 138388   0.271099 0.517994 0.482006      0.099805 0.286028 0.154413
+ test Red_Neuronal_umbral                        1             61  79184      7631 3737  9766  3894  61787   0.276753 0.489713 0.510287      0.096370 0.270976 0.136486
+          indicador  moderna  antigua  delta_antigua_menos_moderna  ic95_inf  ic95_sup
+           criticas 0.099805 0.096370                    -0.003435 -0.024367  0.017636
+Regresion_Logistica 0.252822 0.242915                    -0.009906 -0.053773  0.033945
+            XGBoost 0.251282 0.240970                    -0.010311 -0.052423  0.031308
+       Red_Neuronal 0.251364 0.241324                    -0.010040 -0.052550  0.031286
+    Siempre_nominal 0.252299 0.242802                    -0.009498 -0.049594  0.038671
+       Persistencia 0.361719 0.351662                    -0.010057 -0.056079  0.035230
+Red_Neuronal_umbral 0.286028 0.270976                    -0.015051 -0.069561  0.040153
+Diferencias antigua menos moderna; IC percentil bootstrap de 2000 réplicas, agrupado por subestación y ponderado por registros. Exploratorio; no controla dependencia climática entre estaciones ni confusores.
+
+COMPARACIÓN GENERAL
+split              modelo  accuracy  macro_precision  macro_recall  macro_f1  precision_2  recall_2     f1_2  log_loss     ap_2
+ test Regresion_Logistica  0.750184         0.363119      0.339872  0.300398     0.336333  0.023200 0.043406  0.663670 0.232850
+ test             XGBoost  0.751847         0.559864      0.365367  0.343287     0.378386  0.108395 0.168516  0.642361 0.268364
+ test        Red_Neuronal  0.751682         0.379114      0.367007  0.345403     0.373861  0.114642 0.175475  0.643282 0.265652
+ test     Siempre_nominal  0.750582         0.250194      0.333333  0.285841     0.000000  0.000000 0.000000       NaN      NaN
+ test        Persistencia  0.641332         0.391795      0.391854  0.391825     0.187524  0.187655 0.187590       NaN      NaN
+ test Red_Neuronal_umbral  0.718539         0.364049      0.466624  0.402888     0.272684  0.509621 0.355272  0.643282 0.265652
+Las referencias no tienen probabilidades; AP/log-loss no definidos. Umbral alternativo es una regla de decisión de la misma red.
+Limitaciones: etiquetas relativas, cobertura y duración de medidores desconocidas, -50 °C conservados, estaciones conocidas, sin prueba de nuevas instalaciones. No se predice demanda continua. Sin reentrenamiento ni modificación SQLite.

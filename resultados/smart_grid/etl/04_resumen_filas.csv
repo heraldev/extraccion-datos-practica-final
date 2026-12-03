@@ -1,0 +1,4 @@
+tabla,originales,ids_unicos,repeticiones_adicionales,limpias
+subestaciones,200,200,0,200
+lecturas_medidores,4590000,4500000,90000,4500000
+telemetria_clima,808000,800000,8000,800000

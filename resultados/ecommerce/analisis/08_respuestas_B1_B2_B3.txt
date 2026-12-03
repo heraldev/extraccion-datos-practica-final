@@ -1,0 +1,49 @@
+Ajuste y selección de modelos realizados en entrenamiento/validación en fase 3. Sin reentrenamiento.
+
+B1. DETECCIÓN TEMPRANA DE TRANSICIÓN
+Modelo completo seleccionado por Macro F1 de validación: XGBoost.
+Reg. Logística: Precision=79.2340%, Recall=79.0803%, F1=79.1571% para clase 1; n=24,747.
+XGBoost: Precision=81.2314%, Recall=81.6745%, F1=81.4524% para clase 1; n=24,747.
+Red Neuronal: Precision=81.7088%, Recall=81.1937%, F1=81.4504% para clase 1; n=24,747.
+Importancia por permutación de valores observados (faltantes fijos); caída de F1 de clase 1:
+  dias_envio_promedio: 13.2750 pp ± 0.2383 pp; n válido=10,144.
+  duracion_promedio_sesion: 3.9351 pp ± 0.3483 pp; n válido=11,628.
+  tasa_rebote: 3.3270 pp ± 0.3232 pp; n válido=11,708.
+  tasa_devoluciones: 0.7674 pp ± 0.1517 pp; n válido=10,144.
+AUC univariada de las clases adyacentes, sobre valores observados:
+  tasa_rebote 1_vs_0: 0.67252 (n=59,393).
+  tasa_rebote 2_vs_1: 0.65682 (n=37,900).
+  duracion_promedio_sesion 1_vs_0: 0.67643 (n=58,941).
+  duracion_promedio_sesion 2_vs_1: 0.69917 (n=37,641).
+  dias_envio_promedio 1_vs_0: 0.83298 (n=51,719).
+  dias_envio_promedio 2_vs_1: 0.77463 (n=32,997).
+  tasa_devoluciones 1_vs_0: 0.58794 (n=51,719).
+  tasa_devoluciones 2_vs_1: 0.57272 (n=32,997).
+Sin fechas ni etiquetas longitudinales: se distingue riesgo medio observado, no se demuestra transición futura. Las importancias dependen del modelo y de variables correlacionadas; no son causales. La AUC por pares usa denominadores distintos según faltantes.
+
+B2. IMPACTO DEL ESPACIO LATENTE (PCA)
+Varianza acumulada: 58.8869%; varianza no representada: 41.1131%.
+  PC1: individual=21.5884%; acumulada=21.5884%.
+  PC2: individual=15.8970%; acumulada=37.4854%.
+  PC3: individual=10.6278%; acumulada=48.1132%.
+  PC4: individual=5.4648%; acumulada=53.5780%.
+  PC5: individual=5.3089%; acumulada=58.8869%.
+  val Reg. Logística: F1 completo=0.850433, PCA5=0.826213; degradación=2.4221 pp (2.8480% relativa).
+  val XGBoost: F1 completo=0.866294, PCA5=0.833625; degradación=3.2670 pp (3.7712% relativa).
+  test Reg. Logística: F1 completo=0.852046, PCA5=0.827870; degradación=2.4176 pp (2.8374% relativa).
+  test XGBoost: F1 completo=0.868188, PCA5=0.835323; degradación=3.2866 pp (3.7855% relativa).
+Varianza de la representación preprocesada (numéricas escaladas, one-hot sin escalar), no porcentaje de información de la etiqueta. PCA ajustado solo con entrenamiento; coeficientes de autovectores de signo arbitrario. Diferencias descriptivas.
+
+B3. SEGMENTACIÓN POR CANAL DE ADQUISICIÓN
+Modelo: XGBoost; FNR = FN/(FN+TP) para la clase 2.
+  Paid_Search: FNR=16.5734% (IC95% Wilson 15.12%–18.14%); FN=385/2,323; predicho bajo=11, medio=374.
+  Organico: FNR=16.0336% (IC95% Wilson 14.58%–17.60%); FN=363/2,264; predicho bajo=9, medio=354.
+  Referido: FNR=15.9081% (IC95% Wilson 14.47%–17.46%); FN=367/2,307; predicho bajo=7, medio=360.
+  Email: FNR=14.8099% (IC95% Wilson 13.41%–16.33%); FN=335/2,262; predicho bajo=7, medio=328.
+  Desconocido: FNR=13.7931% (IC95% Wilson 11.69%–16.20%); FN=124/899; predicho bajo=2, medio=122.
+  Social_Ads: FNR=11.3715% (IC95% Wilson 10.43%–12.39%); FN=461/4,054; predicho bajo=10, medio=451.
+Mayor tasa entre los canales solicitados disponibles: Paid_Search (16.5734%).
+Mayor volumen absoluto entre todos los canales: Social_Ads (461).
+Propuesta: revisar alertas y contactar perfiles de riesgo medio en el canal con mayor FNR; priorizar capacidad de revisión en el canal con mayor volumen. Validar cualquier umbral por canal con validación y medir falsos positivos y costos antes de desplegar. IC descriptivos, no pruebas de diferencias entre canales.
+
+Limitaciones: EDA previa sobre base completa; sin prueba temporal; no se verificó cómo se construyeron las etiquetas; resultados relativos a riesgo observado. No se modificó SQLite ni se reentrenó ningún modelo.

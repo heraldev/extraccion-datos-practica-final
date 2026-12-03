@@ -1,0 +1,254 @@
+{
+  "origen": "/Users/aldahgdz/Developer/Python/ExtraccionDeDatos/PracticaFinal/data/smart_grid_energy.db",
+  "tablas": {
+    "subestaciones": {
+      "filas_originales": 200,
+      "ids_unicos": 200,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 0,
+      "nulos_originales": {
+        "substation_id": 0,
+        "zona": 0,
+        "capacidad_mw": 0,
+        "anio_instalacion": 0
+      },
+      "filas_limpias": 200,
+      "conflictos_excluidos": 0,
+      "ids_invalidos_excluidos": 0,
+      "valores_invalidos": {
+        "substation_id": 0,
+        "capacidad_mw": 0,
+        "anio_instalacion": 0
+      },
+      "textos_normalizados": {
+        "zona": 0
+      },
+      "nulos_limpios": {
+        "substation_id": 0,
+        "zona": 0,
+        "capacidad_mw": 0,
+        "anio_instalacion": 0
+      }
+    },
+    "lecturas_medidores": {
+      "filas_originales": 4590000,
+      "ids_unicos": 4500000,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 90000,
+      "nulos_originales": {
+        "lectura_id": 0,
+        "substation_id": 0,
+        "zona": 274828,
+        "hora_idx": 0,
+        "voltaje_v": 271400,
+        "corriente_a": 270645,
+        "factor_potencia": 270558,
+        "consumo_kwh": 0
+      },
+      "filas_limpias": 4500000,
+      "conflictos_excluidos": 0,
+      "ids_invalidos_excluidos": 0,
+      "valores_invalidos": {
+        "lectura_id": 0,
+        "hora_idx": 0,
+        "substation_id": 0,
+        "voltaje_v": 67823,
+        "corriente_a": 67712,
+        "factor_potencia": 67591,
+        "consumo_kwh": 0
+      },
+      "textos_normalizados": {
+        "zona": 211966,
+        "voltaje_v_unidad_o_espacios": 84646
+      },
+      "nulos_limpios": {
+        "lectura_id": 0,
+        "substation_id": 0,
+        "zona": 269439,
+        "hora_idx": 0,
+        "voltaje_v": 334030,
+        "corriente_a": 333147,
+        "factor_potencia": 332912,
+        "consumo_kwh": 0
+      }
+    },
+    "telemetria_clima": {
+      "filas_originales": 808000,
+      "ids_unicos": 800000,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 8000,
+      "nulos_originales": {
+        "clima_id": 0,
+        "zona": 48478,
+        "hora_idx": 0,
+        "temperatura_c": 47854,
+        "humedad_pct": 47807,
+        "velocidad_viento": 0
+      },
+      "filas_limpias": 800000,
+      "conflictos_excluidos": 0,
+      "ids_invalidos_excluidos": 0,
+      "valores_invalidos": {
+        "clima_id": 0,
+        "hora_idx": 0,
+        "temperatura_c": 7973,
+        "humedad_pct": 11937,
+        "velocidad_viento": 0
+      },
+      "textos_normalizados": {
+        "zona": 37442
+      },
+      "nulos_limpios": {
+        "clima_id": 0,
+        "zona": 47982,
+        "hora_idx": 0,
+        "temperatura_c": 55361,
+        "humedad_pct": 59237,
+        "velocidad_viento": 0
+      }
+    }
+  },
+  "politicas": {
+    "duplicados": "Primer rowid por ID; excluir conflictos de claves estructurales no nulas.",
+    "centinelas": "-999 y 999999.9 a NULL; sin eliminación por IQR.",
+    "zonas": "Normalización de texto; metadatos de subestación como referencia provisional, discrepancias auditadas; zona original conservada en lecturas limpias.",
+    "rangos": "Voltaje, corriente, consumo y viento no negativos; FP magnitud 0..1; humedad 0..100; temperatura -90..60 C; capacidad >0; año 1800..2026.",
+    "clima": "Media, mínimo y máximo de temperatura por zona/hora; media de humedad y viento; conteos de cobertura. Sin imputación ni relleno de horas.",
+    "unidad_analisis": "Una fila por subestación y hora observada; promedios de variables eléctricas, suma de consumo observado y conteos válidos. No equivale necesariamente a carga total de subestación.",
+    "industrial": "Norte_Industrial y Bajio_Manufactura como clasificación provisional; reportar separadas si procede.",
+    "objetivo": "No existe etiqueta explícita en las tres tablas conocidas. No se generan clases ni se confirma sobrecarga física.",
+    "ratio": "Diagnóstico hipotético: suma de kWh observados / (1000 * capacidad MW), solamente comparable si el intervalo es una hora y la cobertura es completa, sin doble conteo de energía.",
+    "preprocesamiento": "Sin imputación, escalado, PCA, balanceo ni ruido adicional."
+  },
+  "lecturas_sin_subestacion": 0,
+  "lecturas_hora_invalida_con_subestacion": 0,
+  "lecturas_zona_recuperable": 269439,
+  "lecturas_zona_discrepante": 0,
+  "clima_sin_clave_valida": 47982,
+  "grupos_clima": 130983,
+  "registros_clima_agrupados": 752018,
+  "filas_integradas": 3023288,
+  "lecturas_integradas": 4500000,
+  "grupos_sin_clima": 9641,
+  "grupos_industriales_temp_mayor_30": 158158,
+  "grupos_industriales_temp_max_mayor_30": 437586,
+  "grupos_industriales_temp_mayor_120F": 0,
+  "pares_horas_consecutivas": 1738158,
+  "lecturas_medidores_rango_hora": [
+    0,
+    26279
+  ],
+  "telemetria_clima_rango_hora": [
+    0,
+    26279
+  ],
+  "red_horaria_limpia_rango_hora": [
+    0,
+    26279
+  ],
+  "rangos_horarios": [
+    {
+      "variable": "n_lecturas",
+      "n_validos": 3023288,
+      "min": 1,
+      "media": 1.4884456922397071,
+      "max": 9
+    },
+    {
+      "variable": "n_clima",
+      "n_validos": 3023288,
+      "min": 0,
+      "media": 5.721730447115855,
+      "max": 19
+    },
+    {
+      "variable": "voltaje_v",
+      "n_validos": 2876921,
+      "min": 198.25,
+      "media": 220.00063565748556,
+      "max": 240.75
+    },
+    {
+      "variable": "corriente_a",
+      "n_validos": 2877400,
+      "min": 0.0,
+      "media": 45.074066877661,
+      "max": 143.49
+    },
+    {
+      "variable": "factor_potencia",
+      "n_validos": 2877101,
+      "min": 0.713,
+      "media": 0.9196773411293091,
+      "max": 1.0
+    },
+    {
+      "variable": "consumo_kwh_observado",
+      "n_validos": 3023288,
+      "min": 2.0,
+      "media": 184.10855771167022,
+      "max": 1456.605
+    },
+    {
+      "variable": "consumo_kwh_medio",
+      "n_validos": 3023288,
+      "min": 2.0,
+      "media": 123.67202629842157,
+      "max": 397.697
+    },
+    {
+      "variable": "capacidad_mw",
+      "n_validos": 3023288,
+      "min": 25.0,
+      "media": 78.4655232978135,
+      "max": 150.0
+    },
+    {
+      "variable": "temperatura_c",
+      "n_validos": 3008817,
+      "min": -50.0,
+      "media": 21.609109739228515,
+      "max": 46.96
+    },
+    {
+      "variable": "temperatura_max_c",
+      "n_validos": 3008817,
+      "min": -50.0,
+      "media": 27.02640115699958,
+      "max": 49.57
+    }
+  ],
+  "nulos_integrados": {
+    "substation_id": 0,
+    "hora_idx": 0,
+    "n_lecturas": 0,
+    "voltaje_v": 146367,
+    "corriente_a": 145888,
+    "factor_potencia": 146187,
+    "consumo_kwh_observado": 0,
+    "consumo_kwh_medio": 0,
+    "consumo_kwh_max": 0,
+    "n_voltajes_validos": 0,
+    "n_corrientes_validas": 0,
+    "n_factores_validos": 0,
+    "n_consumos_validos": 0,
+    "n_zonas_faltantes": 0,
+    "n_zonas_discrepantes": 0,
+    "zona": 0,
+    "capacidad_mw": 0,
+    "anio_instalacion": 0,
+    "infraestructura_antigua": 0,
+    "es_zona_industrial": 0,
+    "temperatura_c": 14471,
+    "temperatura_min_c": 14471,
+    "temperatura_max_c": 14471,
+    "humedad_pct": 15024,
+    "velocidad_viento": 9641,
+    "n_clima": 0,
+    "n_temperaturas_validas": 0,
+    "n_humedades_validas": 0,
+    "n_vientos_validos": 0,
+    "sin_clima": 0,
+    "temperatura_alta": 14471
+  }
+}

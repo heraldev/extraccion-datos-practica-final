@@ -1,0 +1,111 @@
+{
+  "total_base": 800000,
+  "muestra": 500000,
+  "seed": 42,
+  "splits": {
+    "train": 350000,
+    "val": 75000,
+    "test": 75000
+  },
+  "features_raw": [
+    "edad",
+    "suscripcion_prime",
+    "total_sesiones",
+    "duracion_promedio_sesion",
+    "promedio_paginas_vistas",
+    "tasa_rebote",
+    "cantidad_os_distintos",
+    "total_compras",
+    "gasto_total_observado",
+    "ticket_promedio",
+    "dias_envio_promedio",
+    "tasa_devoluciones",
+    "calificacion_promedio",
+    "sin_sesiones",
+    "sin_compras",
+    "canal_adquisicion",
+    "dispositivo_os_principal"
+  ],
+  "features_encoded": [
+    "num__edad",
+    "num__suscripcion_prime",
+    "num__total_sesiones",
+    "num__duracion_promedio_sesion",
+    "num__promedio_paginas_vistas",
+    "num__tasa_rebote",
+    "num__cantidad_os_distintos",
+    "num__total_compras",
+    "num__gasto_total_observado",
+    "num__ticket_promedio",
+    "num__dias_envio_promedio",
+    "num__tasa_devoluciones",
+    "num__calificacion_promedio",
+    "num__sin_sesiones",
+    "num__sin_compras",
+    "num__missingindicator_edad",
+    "num__missingindicator_duracion_promedio_sesion",
+    "num__missingindicator_promedio_paginas_vistas",
+    "num__missingindicator_tasa_rebote",
+    "num__missingindicator_gasto_total_observado",
+    "num__missingindicator_ticket_promedio",
+    "num__missingindicator_dias_envio_promedio",
+    "num__missingindicator_tasa_devoluciones",
+    "num__missingindicator_calificacion_promedio",
+    "cat__canal_adquisicion_Email",
+    "cat__canal_adquisicion_Organico",
+    "cat__canal_adquisicion_Paid_Search",
+    "cat__canal_adquisicion_Referido",
+    "cat__canal_adquisicion_Social_Ads",
+    "cat__canal_adquisicion___faltante__",
+    "cat__dispositivo_os_principal_Android",
+    "cat__dispositivo_os_principal_Windows",
+    "cat__dispositivo_os_principal___faltante__",
+    "cat__dispositivo_os_principal_iOS",
+    "cat__dispositivo_os_principal_macOS"
+  ],
+  "pca_components": 5,
+  "pca_variance_ratio": [
+    0.2158842235803604,
+    0.15896989405155182,
+    0.10627821832895279,
+    0.05464767664670944,
+    0.05308880656957626
+  ],
+  "pca_variance_total": 0.5888688191771507,
+  "modelos": {
+    "Regresion_Logistica": {
+      "iteraciones": [
+        59
+      ],
+      "max_iter": 300
+    },
+    "XGBoost": {
+      "mejor_arboles": 925,
+      "arboles_ejecutados": 955,
+      "max_arboles": 1000,
+      "learning_rate": 0.05
+    },
+    "Regresion_Logistica_PCA5": {
+      "iteraciones": [
+        21
+      ],
+      "max_iter": 300
+    },
+    "XGBoost_PCA5": {
+      "mejor_arboles": 1000,
+      "arboles_ejecutados": 1000,
+      "max_arboles": 1000,
+      "learning_rate": 0.05
+    },
+    "Red_Neuronal": {
+      "epocas": 50,
+      "mejor_epoca": 27,
+      "min_epocas": 50,
+      "max_epocas": 100
+    }
+  },
+  "mejor_modelo_completo_validacion": "XGBoost",
+  "probability_columns": "{modelo}_p0, _p1, _p2; float64 normalizado; argmax",
+  "preprocessing": "Mediana y escalado de numéricas con indicadores de nulos; one-hot sin escalar; PCA sobre representación completa; todo ajustado solo en train.",
+  "limitaciones": "Sin fechas: clasificación de riesgo observado, no predicción de transición temporal. EDA previa sobre base completa. Sin balanceo ni ruido añadido; origen de etiquetas no verificado."
+}

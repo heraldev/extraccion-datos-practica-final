@@ -1,0 +1,165 @@
+{
+  "origen": "/Users/aldahgdz/Developer/Python/ExtraccionDeDatos/PracticaFinal/data/ecommerce_churn_ltv.db",
+  "tablas": {
+    "usuarios": {
+      "filas_originales": 804000,
+      "ids_unicos": 800000,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 4000,
+      "nulos_originales": {
+        "user_id": 0,
+        "edad": 47619,
+        "canal_adquisicion": 48351,
+        "suscripcion_prime": 0,
+        "riesgo_abandono": 0
+      },
+      "filas_limpias": 800000,
+      "ids_invalidos_excluidos": 0,
+      "conflictos_excluidos": 0,
+      "etiquetas_invalidas_excluidas": 0,
+      "valores_invalidos": {
+        "user_id": 0,
+        "riesgo_abandono": 0,
+        "edad": 11949,
+        "suscripcion_prime": 0
+      },
+      "textos_normalizados": {
+        "canal_adquisicion": 37669
+      },
+      "nulos_limpios": {
+        "user_id": 0,
+        "edad": 59329,
+        "canal_adquisicion": 48120,
+        "suscripcion_prime": 0,
+        "riesgo_abandono": 0
+      }
+    },
+    "sesiones_web": {
+      "filas_originales": 3060000,
+      "ids_unicos": 3000000,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 60000,
+      "nulos_originales": {
+        "session_id": 0,
+        "user_id": 0,
+        "duracion_seg": 180366,
+        "paginas_vistas": 180828,
+        "dispositivo_os": 183453,
+        "rebote": 0
+      },
+      "filas_limpias": 3000000,
+      "ids_invalidos_excluidos": 0,
+      "conflictos_excluidos": 0,
+      "etiquetas_invalidas_excluidas": 0,
+      "valores_invalidos": {
+        "session_id": 0,
+        "user_id": 0,
+        "duracion_seg": 44988,
+        "paginas_vistas": 45027,
+        "rebote": 0
+      },
+      "textos_normalizados": {
+        "dispositivo_os": 141219
+      },
+      "nulos_limpios": {
+        "session_id": 0,
+        "user_id": 0,
+        "duracion_seg": 221839,
+        "paginas_vistas": 222285,
+        "dispositivo_os": 179846,
+        "rebote": 0
+      }
+    },
+    "ordenes_compra": {
+      "filas_originales": 1530000,
+      "ids_unicos": 1500000,
+      "ids_nulos_sql": 0,
+      "repeticiones_adicionales": 30000,
+      "nulos_originales": {
+        "order_id": 0,
+        "user_id": 0,
+        "total_pagado": 90131,
+        "dias_envio": 0,
+        "devuelto": 0,
+        "calificacion_estrellas": 90687
+      },
+      "filas_limpias": 1500000,
+      "ids_invalidos_excluidos": 0,
+      "conflictos_excluidos": 0,
+      "etiquetas_invalidas_excluidas": 0,
+      "valores_invalidos": {
+        "order_id": 0,
+        "user_id": 0,
+        "total_pagado": 22691,
+        "dias_envio": 0,
+        "devuelto": 0,
+        "calificacion_estrellas": 22583
+      },
+      "textos_normalizados": {},
+      "nulos_limpios": {
+        "order_id": 0,
+        "user_id": 0,
+        "total_pagado": 111035,
+        "dias_envio": 0,
+        "devuelto": 0,
+        "calificacion_estrellas": 111459
+      }
+    }
+  },
+  "politicas": {
+    "duplicados": "Primer rowid por ID; excluir IDs con etiquetas o referencias contradictorias.",
+    "centinelas": "-999 y 999999.9 se convierten a NULL; no se eliminan outliers por IQR.",
+    "montos_negativos": "Se convierten a NULL por falta de información sobre reembolsos.",
+    "rangos": "Edad entera 1-120, estrellas 1-5, binarios 0/1; duración, páginas, días y pagos no negativos.",
+    "agregacion": "Promedios y tasas sobre valores válidos; tasa = fracción 0-1. Cero para conteos sin actividad, NULL para medias y tasas indefinidas. Gasto observado parcial si faltan importes; cero solo si no hay órdenes. Moda de OS con desempate alfabético.",
+    "huerfanos": "Se conservan en tablas limpias para auditoría, pero no se asignan a usuarios.",
+    "preprocesamiento": "Sin imputación, escalado, PCA, balanceo ni ruido adicional. No hay fechas de actividad."
+  },
+  "clases_originales": {
+    "0": 387499,
+    "1": 264869,
+    "2": 151632
+  },
+  "sesiones_web_sin_usuario_valido": 0,
+  "ordenes_compra_sin_usuario_valido": 0,
+  "filas_integradas": 800000,
+  "ids_unicos_integrados": 800000,
+  "sesiones_integradas": 3000000,
+  "compras_integradas": 1500000,
+  "usuarios_sin_sesiones": 18893,
+  "usuarios_sin_compras": 122391,
+  "clases_limpias": {
+    "0": 385606,
+    "1": 263492,
+    "2": 150902
+  },
+  "nulos_integrados": {
+    "user_id": 0,
+    "edad": 59329,
+    "canal_adquisicion": 48120,
+    "suscripcion_prime": 0,
+    "riesgo_abandono": 0,
+    "total_sesiones": 0,
+    "duracion_promedio_sesion": 24895,
+    "promedio_paginas_vistas": 24957,
+    "tasa_rebote": 18893,
+    "dispositivo_os_principal": 23627,
+    "cantidad_os_distintos": 0,
+    "sesiones_duracion_valida": 0,
+    "sesiones_paginas_validas": 0,
+    "sesiones_rebote_valido": 0,
+    "sesiones_os_valido": 0,
+    "total_compras": 0,
+    "gasto_total_observado": 18109,
+    "ticket_promedio": 140500,
+    "dias_envio_promedio": 122391,
+    "tasa_devoluciones": 122391,
+    "calificacion_promedio": 140784,
+    "compras_monto_valido": 0,
+    "compras_envio_valido": 0,
+    "compras_devolucion_valida": 0,
+    "compras_calificacion_valida": 0,
+    "sin_sesiones": 0,
+    "sin_compras": 0
+  }
+}

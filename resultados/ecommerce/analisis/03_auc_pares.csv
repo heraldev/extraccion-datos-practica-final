@@ -1,0 +1,9 @@
+variable,comparacion,n_clase_baja,n_clase_alta,auc_univariada
+tasa_rebote,1_vs_0,35254,24139,0.6725168181869875
+tasa_rebote,2_vs_1,24139,13761,0.6568170257319522
+duracion_promedio_sesion,1_vs_0,34954,23987,0.6764320494747209
+duracion_promedio_sesion,2_vs_1,23987,13654,0.6991749134731315
+dias_envio_promedio,1_vs_0,30687,21032,0.8329817593614408
+dias_envio_promedio,2_vs_1,21032,11965,0.7746293292834417
+tasa_devoluciones,1_vs_0,30687,21032,0.5879351216158466
+tasa_devoluciones,2_vs_1,21032,11965,0.5727217014504553

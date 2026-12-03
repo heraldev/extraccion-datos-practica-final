@@ -1,0 +1,70 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Bases de datos
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Datasets procesados de gran tamaño
+*.parquet
+
+# Modelos entrenados
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# macOS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Variables de entorno
+.env
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Archivos adicionales de SQLite
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Datos originales
+data/*
+!data/.gitkeep
+
+# Predicciones y datos individuales
+resultados/**/predicciones_*.csv.gz
+resultados/**/datos_*.csv.gz
+resultados/**/pca_scores_test.csv.gz
+resultados/**/ruido_controlado.csv
+
+# Muestras de registros
+resultados/**/*muestra*.csv
+resultados/**/*muestra*.csv.gz
+
+# Modelos XGBoost
+resultados/**/xgboost.json
+resultados/**/xgboost_pca5.json
+*.ubj
+
+# Variables de entorno adicionales
+.env.*
+!.env.example
+
+# Caché de Python
+.pytest_cache/

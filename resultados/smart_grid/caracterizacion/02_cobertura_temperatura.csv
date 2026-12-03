@@ -1,0 +1,6 @@
+zona,horas,temp_validas,media_mayor_30,max_mayor_30,media_mayor_120F,max_mayor_120F,media_igual_menos50,minimo_media,maximo_media
+Bajio_Manufactura,528563,526253,73217,201661,0,19,153,-50.0,46.96
+Centro_Urbano,649673,646293,88484,244399,0,54,166,-50.0,43.07
+Costa_Turistica,604797,601935,82187,228436,0,24,87,-50.0,42.8
+Norte_Industrial,620238,617505,84941,235925,0,25,167,-50.0,44.21
+Sur_Residencial,620017,616831,85987,235579,0,47,50,-50.0,41.73

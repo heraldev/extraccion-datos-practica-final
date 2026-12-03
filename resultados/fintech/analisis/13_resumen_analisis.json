@@ -1,0 +1,22 @@
+{
+  "precision_probabilidades_recuperada": {
+    "Regresion_Logistica": "float32",
+    "XGBoost": "float32",
+    "Red_Neuronal": "float32",
+    "Red_Neuronal_Ruido": "float32"
+  },
+  "muestra_shap": 2000,
+  "muestra_interacciones_shap": 500,
+  "seed_shap": 42,
+  "arboles_explicados": 149,
+  "max_diferencia_probabilidad_xgb": 0.0,
+  "n_excluidos_interacciones": 14532,
+  "p90_monto_train": {
+    "EUR": 2778.882,
+    "MXN": 2775.4490000000005,
+    "USD": 2808.8450000000003
+  },
+  "p90_riesgo_train": 0.2235,
+  "criterio_divergencia": "5 épocas consecutivas; tolerancia 1e-4",
+  "notas": "TreeSHAP de XGBoost en log-odds, agrupado por variable original. Interacciones por pares (no triple). Sin reentrenamiento."
+}

@@ -1,0 +1,40 @@
+{
+  "unidad": "subestación y hora observada; pronóstico de t+1",
+  "proxy": "consumo_kwh_medio de lecturas observadas, no carga total ni sobrecarga física",
+  "p75": 150.322,
+  "p90": 176.79,
+  "regla": "0: <=p75; 1: >p75 y <=p90; 2: >p90",
+  "referencia_percentiles": "Todas las horas observadas con consumo válido del periodo train, sin usar val/test",
+  "hora_min": 0,
+  "hora_max": 26279,
+  "cut_train_exclusive": 18396,
+  "cut_val_exclusive": 22338,
+  "filas_etl": 3023288,
+  "pares_consecutivos": 1738158,
+  "pares_utiles": 1738015,
+  "pares_cruce_cortes_excluidos": 143,
+  "pares_sin_objetivo_fuera_de_cortes": 0,
+  "muestra_train": 150000,
+  "seed": 42,
+  "origen_etl": "/Users/aldahgdz/Developer/Python/ExtraccionDeDatos/PracticaFinal/resultados/smart_grid/etl/smart_grid_limpio.db",
+  "tabla_objetivo": "pares_objetivo",
+  "clave": [
+    "substation_id",
+    "hora_idx"
+  ],
+  "columnas_no_predictoras": [
+    "hora_objetivo",
+    "consumo_objetivo",
+    "clase",
+    "temperatura_objetivo",
+    "temperatura_max_objetivo",
+    "split"
+  ],
+  "limitaciones": [
+    "Umbrales relativos globales, no criterios físicos de seguridad.",
+    "No se conocen duración exacta ni cobertura de medidores.",
+    "La temperatura de t+1 es solo contexto de evaluación, nunca predictor.",
+    "Temperaturas de -50 C auditadas, conservadas sin evidencia suficiente de error.",
+    "No se imputó, escaló, aplicó PCA ni entrenó."
+  ]
+}

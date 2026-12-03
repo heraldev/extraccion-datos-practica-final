@@ -1,0 +1,18 @@
+{
+  "filas_base": 4200000,
+  "filas_muestra": 150000,
+  "semilla": 42,
+  "clases_muestra": {
+    "0": 140836,
+    "1": 9164
+  },
+  "tasa_global_pct": 6.121666666666667,
+  "p90_monto_por_moneda_exploratorio": {
+    "EUR": 2823.4229999999993,
+    "MXN": 2766.8130000000006,
+    "USD": 2786.736
+  },
+  "p90_riesgo_exploratorio": 0.2229,
+  "interacciones_n": 120957,
+  "nota": "EDA descriptiva de la base completa; no usar sus umbrales ni estadísticas para ajustar modelos. Las etiquetas disponibles pueden contener ruido."
+}
